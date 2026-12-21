@@ -36,8 +36,8 @@ r = nextInt(2147483647) three times   // must equal r1, r2, r3
 
 ## Iris
 
-- Text is drawn by `gbuffers_entities_translucent`, falling back to `gbuffers_entities`. Sample the raw texture before vertex color and alpha test, write `frameCounter` and the character code to an SSBO entry for that screen column, and `discard`. do the same for `shadow_entities` or the display casts a shadow which defeats the point of it being hidden.
-- `composite` (one thread) reads the line and restarts the search when the numbers change. `composite_a` tests 2^24 candidates a frame, so a search takes 256 frames, less than .5 ms each.
+- Text is drawn by `gbuffers_entities_translucent`, falling back to `gbuffers_entities`. Sample the raw texture before vertex color and alpha test, write `frameCounter` and the character code to an SSBO entry for that screen column, and `discard`. Do the same for `shadow_entities` or the display casts a shadow which defeats the point of it being hidden.
+- `composite` (one thread) reads the line and restarts the search when the numbers change. `composite_a` tests 2^24 candidates a frame, so a search takes 256 frames, under 0.5 ms each.
 
 ## Vanilla core shaders
 
