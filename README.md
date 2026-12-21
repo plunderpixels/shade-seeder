@@ -15,6 +15,8 @@ Gets the world seed into a shader with a data pack and a resource pack. No mods.
 
 Tested on Minecraft 26.3, with and without Iris 1.12.3 and Sodium 0.9.4.
 
+Data pack format 121, resource pack format 97.1.
+
 ## The font
 
 `mcwind:seed` covers `0123456789-/`. Every glyph pixel is `R = character, G = column, B = 173, A = 8`. Alpha 8 is under vanilla's 0.1 cutoff, so the text never draws on its own.
@@ -41,7 +43,7 @@ r = nextInt(2147483647) three times   // must equal r1, r2, r3
 
 ## Vanilla core shaders
 
-No SSBOs or compute, so no search but the four numbers can be read every frame.
+No SSBOs or compute, so no search. Only `oit_composite.fsh` sees the numbers, and it gets the low 32 bits and r1 to r3, not the full seed.
 
 - Improved Transparency off: `text.fsh` discards the glyphs.
 - Improved Transparency on: the display goes through the translucent pass because of its `text_opacity` 254. `text.fsh` writes each glyph pixel into the 16-bit float accumulation buffer as a small marker, and `oit_composite.fsh` reads the line from it and subtracts the markers back out.
@@ -49,6 +51,9 @@ No SSBOs or compute, so no search but the four numbers can be read every frame.
 ## Issues
 
 - The data pack has to be installed on the server too.
+- The vanilla path needs Improved Transparency, which is off by default.
+- One display, following the nearest player. Multiplayer needs one per player.
+- Anyone can still read the seed from the scoreboard, or by replacing the font.
 
 Apache License 2.0, see `LICENSE` and `NOTICE`.
 
